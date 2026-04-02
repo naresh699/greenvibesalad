@@ -1,0 +1,23 @@
+{
+  "name": "Green Vibe Salad",
+  "short_name": "GreenVibe",
+  "theme_color": "#14532d",
+  "background_color": "#fdfbf7",
+  "display": "standalone",
+  "orientation": "portrait",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=192&q=80",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+       "src": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=512&q=80",
+       "sizes": "512x512",
+       "type": "image/png"
+    }
+  ]
+}

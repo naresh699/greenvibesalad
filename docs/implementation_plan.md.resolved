@@ -1,0 +1,77 @@
+# Implementation Plan: Green Vibe Salad
+
+## Goal Description
+Build a premium, end-to-end e-commerce platform for "Green Vibe Salad" (India-focused) featuring an organic-premium aesthetic. The application will be PWA-enabled with a responsive Storefront, a personalized User Dashboard, and a comprehensive Admin Panel (engine room). It will also integrate voice calling, WhatsApp agents, Push Notifications, and Indian payment gateways.
+
+## User Review Required
+> [!IMPORTANT]
+> Please review the separation of AI-generated work versus manual steps below to ensure you have the necessary service accounts (e.g., Supabase, Twilio/Meta, Razorpay/PhonePe) ready to go once we reach the integration phase.
+
+## Proposed Changes / Site Structure
+
+We will initialize a Next.js (App Router) project with the following directory structure:
+
+```text
+/src
+  /app
+    (storefront)
+      /page.tsx                  # Landing Page
+      /menu/page.tsx             # Categorized Menu (Salads, Bowls, Drinks)
+      /cart/page.tsx             # Dynamic Shopping Cart Checkout
+    (auth)
+      /login/page.tsx            # Mobile OTP Login (Bypass testing via 9899912259)
+    (dashboard)                  # Protected Customer Routes
+      /dashboard/page.tsx        # Snapshot, Loyalty, "Recommended"
+      /dashboard/orders/page.tsx # Order History, Invoices, Live Tracking
+      /dashboard/profile/page.tsx
+      /dashboard/addresses/page.tsx
+      /dashboard/payments/page.tsx
+    (admin)                      # Protected Admin Routes
+      /admin/page.tsx            # Analytics Overview
+      /admin/orders/page.tsx     # Active Orders & Kitchen View
+      /admin/menu/page.tsx       # Catalog & Inventory Manager
+      /admin/users/page.tsx      # Customer Directory
+      /admin/promotions/page.tsx # Discount Codes
+  /components
+    /ui                          # Reusable design system components
+    /storefront                  # Product Cards, Hero, Navigation
+    /admin                       # Charts, Data Tables, Status Toggles
+  /lib
+    /db                          # Database schema & clients
+    /payment                     # Keys & Payment Gateway handlers
+    /communication               # WhatsApp APIs, Push Notifications, Voice Call logic
+```
+
+## Technical Details (Tech Stack)
+* **Frontend:** Next.js (App Router), React, Tailwind CSS (for organic-premium UI, deep greens & earthy tones), Framer Motion (for micro-animations).
+* **Database & Auth:** Supabase (PostgreSQL) is strongly recommended as it offers built-in Mobile OTP Auth, Real-time APIs (perfect for Live Order Tracking / Kitchen View), and straightforward schema design.
+* **Payments:** Razorpay or PhonePe integration (Dummy validation active initially).
+* **PWA & Push:** `next-pwa` for service worker generation, and standard web Push Notifications.
+* **Communication APIs:** Twilio / Meta API for the WhatsApp chatbot integration and Voice call agent capabilities.
+
+---
+
+## Task Delegation
+
+### What AI Will Do (My Responsibilities)
+1. **Initialize & Scaffold:** Create the Next.js `create-next-app` environment, setup Tailwind, PWA configurations, and create the entire routing structure.
+2. **Develop UI/UX Components:** Build all the visually stunning frontend components using your Unsplash links and dummy copy, replicating the premium feel of saladdays.co.
+3. **Database Schema Setup:** Write the Prisma/Supabase schema for Users, Products, Orders, Categories, Analytics, and Addresses.
+4. **State Management:** Implement the logic for the dynamic Shopping Cart and Order History.
+5. **Simulated Integrations:** 
+   - Build the `PaymentForm` component utilizing dummy validation initially.
+   - Program the OTP flow logic specially handling the `9899912259` test case bypass you mentioned.
+   - Set up API routes necessary to receive Webhooks for WhatsApp, Push Notifications, and Payment completions.
+
+### What Manual Steps Are Needed (Your Responsibilities)
+1. **Provison External Accounts:** Create accounts for database (e.g. Supabase), Payments (Razorpay/PhonePe), and WhatsApp/Voice calls (Twilio or Meta Developers).
+2. **Setup .env Variables:** Obtain the API Keys, Secrets, and Database URLs from the aforementioned services and store them in the `.env.local` file.
+3. **Domain Configuration:** During WhatsApp/PWA push verification, you'll need a live domain. We will need to set up Vercel deployments and link the domains to your webhooks.
+4. **Platform Verification (India-Specific):** Register your business with Razorpay/PhonePe to get out of test-mode and verify your WhatsApp Business account to send automated text messages without restrictions.
+
+## Verification Plan
+### Automated Tests
+* N/A for initial setup; code will run locally using `npm run dev` to verify UI and compilation.
+### Manual Verification
+* Run `npm install` and `npm run dev`. Navigate through all routes (`/`, `/menu`, `/login`, `/admin`) visually confirming the "organic-premium" styling, dummy data placeholders, and responsive behavior.
+* Put in `9899912259` in the login form to verify the hardcoded OTP bypass works.
